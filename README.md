@@ -1,40 +1,43 @@
-# Utility Tools
+# Browser tools
 
-Five standalone, client-side web tools. Each lives in its own folder with its own
-dependencies, its own build, and its own visual identity — they are siblings in
-purpose, not in appearance.
+Four file tools that do their work in the browser tab. Nothing is uploaded: there is no
+backend, no account and no API key. Each tool is its own React app with its own build,
+deployed as a static site on its own subdomain.
 
-Every tool runs entirely in the browser. No backend, no upload, no API keys.
-
-| # | Tool | What it does | Status |
+| Tool | What it does | Live | Source |
 | --- | --- | --- | --- |
-| 1 | [`01-file-converter`](./01-file-converter) | Images ↔ PNG/JPG/WEBP/GIF/PDF, DOCX → HTML/MD/TXT, CSV ↔ JSON | ✅ Built |
-| 2 | [`02-pdf-toolkit`](./02-pdf-toolkit) | Merge, split, compress PDFs; images ↔ PDF pages | ✅ Built |
-| 3 | [`03-image-compressor`](./03-image-compressor) | Bulk compress and resize with live preview | ✅ Built |
-| 4 | [`04-qr-generator`](./04-qr-generator) | QR codes (URL, wifi, vCard) and barcodes | ✅ Built |
-| 5 | [`05-markdown-to-pdf`](./05-markdown-to-pdf) | Live markdown editor with styled PDF export | ✅ Built |
+| **QUIRE** | Markdown editor with a typeset preview. Exports a real PDF with selectable text and working links, laid out with pdf-lib instead of a screenshot of the page. | [quire.madebygio.dev](https://quire.madebygio.dev) | [`quire/`](./quire) |
+| **Folio** | PDF toolkit: merge, split, compress, images to PDF and PDF pages to images, with pdf-lib and pdf.js. | [folio.madebygio.dev](https://folio.madebygio.dev) | [`folio/`](./folio) |
+| **Transmute** | File converter: PDF and Word, images between PNG, JPG, WebP, GIF and PDF, and CSV, TSV and JSON. | [convert.madebygio.dev](https://convert.madebygio.dev) | [`transmute/`](./transmute) |
+| **SIGNAL** | QR codes for links, Wi-Fi and contact cards, with a logo and styling, plus nine barcode formats. Exports PNG and SVG. | [qr.madebygio.dev](https://qr.madebygio.dev) | [`signal/`](./signal) |
 
-## Running any of them
+<table>
+  <tr>
+    <td width="50%"><a href="./quire"><img src="quire/docs/screenshot.png" alt="QUIRE: Markdown on the left, the typeset preview on the right"></a><br><b>QUIRE</b></td>
+    <td width="50%"><a href="./folio"><img src="folio/docs/screenshot.png" alt="Folio: the PDF toolkit with a list of files to merge"></a><br><b>Folio</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="./transmute"><img src="transmute/docs/screenshot.png" alt="Transmute: a queue of files with their target formats"></a><br><b>Transmute</b></td>
+    <td width="50%"><a href="./signal"><img src="signal/docs/screenshot.png" alt="SIGNAL: a styled QR code with a logo in the middle"></a><br><b>SIGNAL</b></td>
+  </tr>
+</table>
+
+## Run one locally
 
 ```bash
-cd 01-file-converter
+cd quire
 npm install
 npm run dev
 ```
 
-Each folder has its own README covering libraries, limits, and deployment.
-
-## What each one actually does
-
-Every tool does its work with real libraries and real output, verified by a
-Playwright suite that asserts on the produced bytes — decoded QR codes, extracted
-PDF text, image magic numbers — rather than on the screen.
+`npm run build` writes static files to `dist/`, which any static host can serve. Each
+folder's README covers its libraries, limits and deployment.
 
 ## Shared conventions
 
-- **React 19 + Vite + Tailwind CSS v4**
-- **`lucide-react`** for icons throughout — no emoji standing in for iconography
-- **Self-hosted variable fonts** via `@fontsource-variable`, so type renders
-  identically offline and on first paint
-- **Static output** — `npm run build` produces a `dist/` folder that deploys to
-  Vercel, Netlify, Cloudflare Pages, or any static host with no configuration
+- React 19, Vite and Tailwind CSS v4
+- `lucide-react` icons
+- Self-hosted variable fonts, so type looks the same offline and on first paint
+- Heavy libraries (pdf-lib, pdf.js, the Word converters) load only when a feature needs them
+
+Built by [Giorgi Giorgashvili](https://madebygio.dev).
